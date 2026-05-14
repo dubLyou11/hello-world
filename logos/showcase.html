@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>DubLyou Sports — Brand Symbol System</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<style>
+  :root {
+    --ink: #0B0B0B;
+    --paper: #FAFAF7;
+    --rule: #1A1A1A;
+    --muted: #6B6B6B;
+    --accent: #C8102E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 32px 96px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 48px; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 4px; font-size: 12px; font-weight: 600;
+    color: var(--muted);
+  }
+  h1 { font-size: 44px; line-height: 1.05; margin: 6px 0 8px; letter-spacing: -1px; }
+  h2 { font-size: 26px; margin: 56px 0 16px; letter-spacing: -0.5px; }
+  h3 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.2px; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: 18px; color: #2A2A2A; max-width: 64ch; }
+  .grid-3 {
+    display: grid; gap: 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  .card {
+    border: 1.5px solid var(--ink); background: #fff; padding: 24px; border-radius: 6px;
+    display: flex; flex-direction: column;
+  }
+  .card.winner {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  .card.winner h3, .card.winner .meta { color: #fff; }
+  .card.winner svg { background: #fff; border-radius: 4px; }
+  .stage {
+    aspect-ratio: 1/1; display: grid; place-items: center;
+    background: #F2F2EE; border-radius: 4px; margin-bottom: 16px;
+  }
+  .stage svg { width: 78%; height: 78%; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+    background: var(--ink); color: #fff; margin-bottom: 8px;
+  }
+  .pill.win { background: var(--accent); }
+  table.tests {
+    width: 100%; border-collapse: collapse; margin-top: 16px;
+    font-size: 14px;
+  }
+  table.tests th, table.tests td {
+    border-bottom: 1px solid #E5E5E0; padding: 10px 8px; text-align: left; vertical-align: top;
+  }
+  table.tests th { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .check { color: #0a7f3f; font-weight: 700; }
+  .warn { color: #B85C00; font-weight: 700; }
+  .usage {
+    display: grid; gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 8px;
+  }
+  @media (max-width: 820px) { .usage { grid-template-columns: repeat(2, 1fr); } }
+  .use {
+    border: 1.5px solid var(--ink); border-radius: 6px; padding: 16px;
+    background: #fff; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .use .surface { width: 100%; aspect-ratio: 1/1; display: grid; place-items: center; border-radius: 4px; }
+  .use h4 { margin: 4px 0 0; font-size: 14px; }
+  .use p { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+  .surface.dark { background: var(--ink); }
+  .surface.cream { background: #F2F2EE; }
+  .surface.red { background: var(--accent); }
+  .surface.broadcast { background: #0B0B0B; position: relative; overflow: hidden; }
+  .broadcast .chyron {
+    position: absolute; left: 0; right: 0; bottom: 8%;
+    background: #fff; color: #0B0B0B; padding: 6px 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 9px; font-weight: 800; letter-spacing: 1px;
+  }
+  .broadcast .chyron svg { height: 16px; width: 16px; }
+  .avatar {
+    width: 72%; aspect-ratio: 1/1; background: #fff;
+    border-radius: 50%; display: grid; place-items: center;
+    overflow: hidden;
+  }
+  .avatar svg { width: 80%; height: 80%; }
+  .quote {
+    border-left: 3px solid var(--accent); padding: 4px 0 4px 16px;
+    color: #2A2A2A; font-style: italic; margin: 16px 0 0;
+  }
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid #E5E5E0; color: var(--muted); font-size: 13px; }
+  code { background: #F2F2EE; padding: 1px 6px; border-radius: 3px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">DubLyou Sports · Symbol System v1</div>
+  <h1>One mark. Five seconds. A bettor's edge, made visible.</h1>
+  <p class="lede">A signature symbol for <strong>DubLyou Sports</strong> — elite projections for hardcore stats fans, sharps, and DFS players. Built on Seth Godin's Purple Cow test: remarkable, ownable, monochrome-safe, drawable from memory.</p>
+</header>
+
+<section>
+  <h2>3 Symbol Options</h2>
+  <p>Each candidate carries the <strong>W</strong> — Walker, Wins, Winning bets — and ties it to one core idea: <em>accuracy</em>, <em>forecasting</em>, or <em>edge</em>.</p>
+
+  <div class="grid-3">
+    <article class="card">
+      <span class="pill">Option A</span>
+      <div class="stage"><object type="image/svg+xml" data="logo-target-w.svg" aria-label="Target W"></object></div>
+      <h3>The Target W</h3>
+      <p class="meta">A bold W whose center peak lands on a bullseye.</p>
+      <p style="font-size:14px;margin-top:10px">Says <strong>"projections that hit"</strong>: the W is the prediction, the bullseye is the outcome, and they meet at one point. The whole logo is the moment your model nails the line.</p>
+    </article>
+
+    <article class="card">
+      <span class="pill">Option B</span>
+      <div class="stage"><object type="image/svg+xml" data="logo-distribution-w.svg" aria-label="Distribution W"></object></div>
+      <h3>The Distribution W</h3>
+      <p class="meta">A W drawn from two probability-curve tails, with a rising arrow.</p>
+      <p style="font-size:14px;margin-top:10px">Says <strong>"we model the range; you cash the upside."</strong> Reads as a W to fans, as twin bell-curve tails breaking out to quants.</p>
+    </article>
+
+    <article class="card">
+      <span class="pill">Option C</span>
+      <div class="stage"><object type="image/svg+xml" data="logo-sharp-w.svg" aria-label="Sharp W"></object></div>
+      <h3>The Sharp W</h3>
+      <p class="meta">A W cut from four razor-edged blades with a small +EV tick.</p>
+      <p style="font-size:14px;margin-top:10px">Says <strong>"sharp side."</strong> Speaks fluent betting-Twitter — the W as a blade, the tick as a value signal.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Remarkability Test</h2>
+  <p>Five gates, scored honestly. Anything below a clean check makes the mark fragile.</p>
+  <table class="tests">
+    <thead>
+      <tr>
+        <th>Gate</th>
+        <th>A · Target W</th>
+        <th>B · Distribution W</th>
+        <th>C · Sharp W</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Remarkable</strong><br/><span class="meta">Worth a remark?</span></td>
+        <td class="check">✓ "A W landing on a bullseye" — sticky.</td>
+        <td class="check">✓ Quants recognize it; casual fans see a W.</td>
+        <td class="warn">~ Cool, but blade-Ws exist in esports/MMA.</td>
+      </tr>
+      <tr>
+        <td><strong>Ownable</strong><br/><span class="meta">Free in sports/betting?</span></td>
+        <td class="check">✓ No major sports brand owns target-as-W.</td>
+        <td class="warn">~ Curves resemble fintech / ESPN's analytics chyrons.</td>
+        <td class="warn">~ Crowded — daggers and blades are common.</td>
+      </tr>
+      <tr>
+        <td><strong>Mono-safe</strong><br/><span class="meta">Works in 1 color?</span></td>
+        <td class="check">✓ Pure geometry, scales to 16×16 favicon.</td>
+        <td class="check">✓ Holds at small size.</td>
+        <td class="check">✓ Strong in black on white.</td>
+      </tr>
+      <tr>
+        <td><strong>One sentence</strong><br/><span class="meta">Describe to a stranger.</span></td>
+        <td class="check">✓ "A W with a bullseye in the middle."</td>
+        <td class="warn">~ Needs two clauses (W made of bell curves).</td>
+        <td class="check">✓ "A W made of four pointed blades."</td>
+      </tr>
+      <tr>
+        <td><strong>Memory draw</strong><br/><span class="meta">Reproducible a week later?</span></td>
+        <td class="check">✓ Five W-points + concentric rings.</td>
+        <td class="warn">~ Curve shape varies wildly when redrawn.</td>
+        <td class="check">✓ Triangles + ticks — easy.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Strongest Symbol — <span style="color: var(--accent)">Option A · The Target W</span></h2>
+  <div class="grid-3" style="margin-top: 24px;">
+    <article class="card winner" style="grid-column: span 3;">
+      <span class="pill win">Pick</span>
+      <div style="display:grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center;">
+        <div class="stage" style="margin:0;">
+          <object type="image/svg+xml" data="logo-target-w.svg" aria-label="Target W winner"></object>
+        </div>
+        <div>
+          <h3 style="font-size: 22px;">Why this one wins</h3>
+          <p style="font-size:15px; margin-top: 8px;">It is the <strong>only</strong> candidate that ties your purple-cow promise — <em>elite projections</em> — into the W itself. The bullseye <strong>is</strong> the peak of the W. One shape, two meanings, zero explanation.</p>
+          <p class="quote">"A W landing on a bullseye." — that's the whole pitch, said in seven words.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>How to Use It Everywhere</h2>
+  <p>The mark scales from a 16-pixel favicon to a sportsbook-floor banner. Four core deployments below — every other surface (slide masters, watermarks, app splash, swag) follows the same rules.</p>
+
+  <div class="usage">
+    <div class="use">
+      <div class="surface cream"><div style="width:78%; aspect-ratio:1/1;"><object type="image/svg+xml" data="logo-target-w.svg" style="width:100%;height:100%"></object></div></div>
+      <h4>Primary mark</h4>
+      <p>Black on cream / white. The default everywhere.</p>
+    </div>
+
+    <div class="use">
+      <div class="surface dark">
+        <svg viewBox="0 0 240 240" style="width:78%;height:78%">
+          <g fill="none" stroke="#fff" stroke-width="6">
+            <circle cx="120" cy="110" r="50"/>
+            <circle cx="120" cy="110" r="34"/>
+            <circle cx="120" cy="110" r="18"/>
+          </g>
+          <circle cx="120" cy="110" r="6" fill="#fff"/>
+          <polyline points="40,40 84,200 120,110 156,200 200,40" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4>Reverse</h4>
+      <p>White on ink. Stadium-dark mode, late-night posts.</p>
+    </div>
+
+    <div class="use">
+      <div class="surface red">
+        <svg viewBox="0 0 240 240" style="width:78%;height:78%">
+          <g fill="none" stroke="#fff" stroke-width="6">
+            <circle cx="120" cy="110" r="50"/>
+            <circle cx="120" cy="110" r="34"/>
+            <circle cx="120" cy="110" r="18"/>
+          </g>
+          <circle cx="120" cy="110" r="6" fill="#fff"/>
+          <polyline points="40,40 84,200 120,110 156,200 200,40" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h4>Hit color</h4>
+      <p>One accent only — <code>#C8102E</code> "lock red." Reserved for wins and CTAs.</p>
+    </div>
+
+    <div class="use">
+      <div class="surface cream">
+        <div class="avatar">
+          <object type="image/svg+xml" data="logo-target-w.svg" style="width:100%;height:100%"></object>
+        </div>
+      </div>
+      <h4>Avatar</h4>
+      <p>X, IG, TikTok, Discord. Crop tight, no wordmark.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 40px;">Lockup with wordmark</h3>
+  <p class="meta">Use the lockup for headers, email signatures, and the dublyousports.com nav. Use the mark alone everywhere else.</p>
+  <div style="border:1.5px solid var(--ink); border-radius:6px; padding:28px; background:#fff; margin-top: 12px;">
+    <object type="image/svg+xml" data="logo-target-w-lockup.svg" style="width:100%; max-width:640px; height:auto;" aria-label="DubLyou Sports lockup"></object>
+  </div>
+
+  <h3 style="margin-top: 40px;">In-content patterns</h3>
+  <ul style="font-size:15px; line-height:1.7;">
+    <li><strong>Pick cards.</strong> Anchor every projection card with the mark in the corner. When the pick hits, fill the bullseye dot red. That's your visual receipt.</li>
+    <li><strong>Slide opener.</strong> Big mark, centered, on ink-black. One line: <em>"Where the model meets the money."</em></li>
+    <li><strong>YouTube/TikTok end-card.</strong> The W draws itself in 5 frames, then the rings pulse outward once. Total runtime: under 1 second.</li>
+    <li><strong>Watermark.</strong> Bottom-right of every graphic at 12% opacity. Mark only, never the wordmark.</li>
+    <li><strong>Streak counter.</strong> A row of rings — filled when a pick hits, hollow when it misses. The logo is the scoreboard.</li>
+    <li><strong>Email/SMS.</strong> Lead every alert with the favicon-sized mark + the headline number. No second logo, no wordmark.</li>
+  </ul>
+
+  <h3 style="margin-top: 40px;">Rules of the mark</h3>
+  <ul style="font-size:15px; line-height:1.7;">
+    <li>Never tilt, stretch, or recolor the W's strokes. The strokes are always one weight.</li>
+    <li>Never put the mark inside another container shape (no square, no shield). The rings <em>are</em> the container.</li>
+    <li>Minimum clear space = the radius of the outer ring on all four sides.</li>
+    <li>Minimum size: 16px square as a favicon, 28px in body type. Below that, drop to <strong>just</strong> the bullseye + center dot.</li>
+  </ul>
+</section>
+
+<footer>
+  Designed on branch <code>claude/design-brand-logo-5mkfH</code>. Three SVGs ship alongside this page in <code>/logos/</code>: <code>logo-target-w.svg</code>, <code>logo-distribution-w.svg</code>, <code>logo-sharp-w.svg</code>, plus the lockup and a favicon.
+</footer>
+
+</div>
+</body>
+</html>

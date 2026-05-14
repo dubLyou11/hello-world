@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="DubLyou Distribution W logo">
+  <title>DubLyou — Distribution W</title>
+  <desc>A W drawn as two probability-curve tails ending in a rising arrow, symbolizing projections trending into a winning outcome.</desc>
+
+  <!-- Faint baseline grid suggests a chart, but the W reads clearly without it -->
+  <g stroke="#0B0B0B" stroke-width="2" opacity="0.18">
+    <line x1="20" y1="210" x2="220" y2="210"/>
+    <line x1="20" y1="210" x2="20" y2="40"/>
+  </g>
+
+  <!-- The W as two bell-curve tails -->
+  <path
+    d="M 30 60
+       Q 60 230 90 200
+       Q 110 180 120 110
+       Q 130 180 150 200
+       Q 180 230 210 60"
+    fill="none"
+    stroke="#0B0B0B"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <!-- Arrowhead on the rising right tail -->
+  <polygon points="210,60 188,72 198,46" fill="#0B0B0B"/>
+</svg>

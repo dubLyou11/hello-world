@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="DubLyou Sharp W logo">
+  <title>DubLyou — Sharp W</title>
+  <desc>A W made of four blade-shaped strokes with razor points, representing the &quot;sharp&quot; bettor who cuts the market.</desc>
+
+  <!-- Four tapered blades forming the W. Each blade is a quadrilateral that tapers to a sharp point at both ends. -->
+  <g fill="#0B0B0B">
+    <!-- Left outer down-stroke: top-left wide → bottom-center pointed -->
+    <polygon points="36,36 56,36 96,200 84,200"/>
+    <!-- Left inner up-stroke: bottom-left pointed → top-center wide -->
+    <polygon points="84,200 96,200 132,108 116,108"/>
+    <!-- Right inner down-stroke: top-center → bottom-right -->
+    <polygon points="116,108 132,108 156,200 144,200"/>
+    <!-- Right outer up-stroke: bottom-right → top-right -->
+    <polygon points="144,200 156,200 204,36 184,36"/>
+  </g>
+
+  <!-- Small +EV tick under the center peak — a quiet signature, still legible at 16px -->
+  <g fill="#0B0B0B">
+    <rect x="118" y="116" width="12" height="3"/>
+    <rect x="122.5" y="111.5" width="3" height="12"/>
+  </g>
+</svg>

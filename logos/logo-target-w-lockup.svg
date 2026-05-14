@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-label="DubLyou Sports horizontal lockup">
+  <title>DubLyou Sports — horizontal lockup</title>
+
+  <!-- Mark -->
+  <g transform="translate(20,10) scale(0.75)">
+    <g fill="none" stroke="#0B0B0B" stroke-width="6">
+      <circle cx="120" cy="110" r="50"/>
+      <circle cx="120" cy="110" r="34"/>
+      <circle cx="120" cy="110" r="18"/>
+    </g>
+    <circle cx="120" cy="110" r="6" fill="#0B0B0B"/>
+    <polyline
+      points="40,40 84,200 120,110 156,200 200,40"
+      fill="none"
+      stroke="#0B0B0B"
+      stroke-width="18"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" fill="#0B0B0B">
+    <text x="220" y="108" font-size="64" font-weight="800" letter-spacing="-1">DubLyou</text>
+    <text x="222" y="148" font-size="22" font-weight="500" letter-spacing="6" opacity="0.7">SPORTS · PROJECTIONS</text>
+  </g>
+</svg>
